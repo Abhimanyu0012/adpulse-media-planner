@@ -1,0 +1,14 @@
+{
+  "name": "adpulse-media-planner",
+  "version": "2.0.0",
+  "description": "2026 Performance Media Planner, India D2C Delivered-ROAS Simulator & Creative Fatigue Lab.",
+  "main": "metrics.js",
+  "scripts": {
+    "test": "node --test test/metrics.test.js"
+  },
+  "author": "Abhimanyu K",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
