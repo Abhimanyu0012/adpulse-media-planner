@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdPulse — Performance Media Planner, Unit Economics & Creative Diagnostic Suite</title>
+  <meta name="description" content="Interactive 2026 performance marketing media planner, India D2C RTO & Delivered ROAS calculator, Meta/Google funnel simulator, and creative fatigue diagnostic lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AP</div>
+          <div>
+            <div class="brand-title">AdPulse <span class="badge-beta">2026 Benchmarks</span></div>
+            <div class="brand-sub">Performance Media Planner • Delivered ROAS &amp; Creative Diagnostics</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="preset-picker">
+            <label for="verticalPreset" class="sr-only">Industry Preset</label>
+            <select id="verticalPreset" title="Load 2026 Industry Benchmark Preset">
+              <option value="india_d2c_beauty">India D2C — Beauty &amp; Skincare (INR)</option>
+              <option value="india_d2c_fashion">India D2C — Fashion &amp; Apparel (INR)</option>
+              <option value="india_d2c_supplements">India D2C — Health &amp; Supplements (INR)</option>
+              <option value="india_lead_edtech">India Lead Gen — EdTech / Coaching (INR)</option>
+              <option value="india_lead_local">India Lead Gen — Local Services / Clinics (INR)</option>
+              <option value="global_d2c_usd">Global / US D2C E-commerce (USD)</option>
+            </select>
+          </div>
+          <button id="btnCopyBrief" class="btn btn-secondary" type="button" title="Copy structured media brief as Markdown">
+            Copy Brief
+          </button>
+          <button id="btnPrintBrief" class="btn btn-primary" type="button" title="Export clean PDF brief">
+            Export PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Persistent KPI Strip -->
+      <div class="kpi-strip" id="kpiStrip">
+        <div class="kpi-pill">
+          <span class="kpi-label">True Break-Even ROAS</span>
+          <span class="kpi-val" id="stripBeRoas">—</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">Max Allowable CPA</span>
+          <span class="kpi-val" id="stripMaxCpa">—</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">Projected Delivered ROAS</span>
+          <span class="kpi-val" id="stripProjRoas">—</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">Est. Net Contribution</span>
+          <span class="kpi-val" id="stripNetProfit">—</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">Blended RTO / Drop-off</span>
+          <span class="kpi-val" id="stripRto">—</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist" aria-label="AdPulse Modules">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="unit-economics">
+          1. Unit Economics &amp; ROAS
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="media-plan">
+          2. Full-Funnel Media Plan
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="creative-lab">
+          3. Creative Fatigue Lab
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="utm-brief">
+          4. UTM Builder &amp; Sources
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- TAB 1: UNIT ECONOMICS & TRUE DELIVERED ROAS -->
+      <section id="tab-unit-economics" class="tab-panel active" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Unit Economics &amp; True Delivered ROAS</h1>
+            <p class="muted">
+              Platform ROAS lies when COD Return-to-Origin (RTO) and 18% GST on ad spend eat your margin. Model real contribution margin before scaling.
+            </p>
+          </div>
+          <div class="pill-note" id="modeBadge">Mode: D2C E-commerce</div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left: Inputs -->
+          <div class="card">
+            <h2 class="card-title">Order &amp; Cost Structure</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ueAov">Average Order / Deal Value (<span class="curr">₹</span>)</label>
+                <input type="number" id="ueAov" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="ueCogsPct">COGS / Fulfillment Cost (%)</label>
+                <input type="number" id="ueCogsPct" min="0" max="95" step="1" />
+              </div>
+              <div class="field" id="fieldShipping">
+                <label for="ueShipping">Forward + Packaging Cost (<span class="curr">₹</span>)</label>
+                <input type="number" id="ueShipping" min="0" step="5" />
+              </div>
+              <div class="field" id="fieldPgFee">
+                <label for="uePgPct">Payment Gateway Fee (% on Prepaid)</label>
+                <input type="number" id="uePgPct" min="0" max="10" step="0.1" />
+              </div>
+              <div class="field" id="fieldCodShare">
+                <label for="ueCodShare">COD Order Share (%)</label>
+                <input type="number" id="ueCodShare" min="0" max="100" step="1" />
+              </div>
+              <div class="field" id="fieldCodRto">
+                <label for="ueCodRto">RTO Rate on COD Orders (%)</label>
+                <input type="number" id="ueCodRto" min="0" max="90" step="1" />
+              </div>
+              <div class="field" id="fieldPrepaidRto">
+                <label for="uePrepaidRto">RTO Rate on Prepaid Orders (%)</label>
+                <input type="number" id="uePrepaidRto" min="0" max="50" step="1" />
+              </div>
+              <div class="field" id="fieldRtoPenalty">
+                <label for="ueRtoPenalty">Reverse Logistics Loss / RTO (<span class="curr">₹</span>)</label>
+                <input type="number" id="ueRtoPenalty" min="0" step="5" />
+              </div>
+              <div class="field" id="fieldLeadToSale" style="display:none;">
+                <label for="ueLeadToSale">Lead-to-Closed Sale Rate (%)</label>
+                <input type="number" id="ueLeadToSale" min="1" max="100" step="1" />
+              </div>
+              <div class="field">
+                <label for="ueTargetMargin">Target Net Profit Margin (%)</label>
+                <input type="number" id="ueTargetMargin" min="0" max="60" step="1" />
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="ueGstToggle" checked />
+                <span>Include 18% GST on Indian Ad Spend (Meta/Google India billing)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right: Outputs -->
+          <div class="stack">
+            <div class="card">
+              <h2 class="card-title">Margin &amp; ROAS Reality Check</h2>
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <span class="m-label">Gross Margin / Order</span>
+                  <span class="m-val" id="outGrossMargin">—</span>
+                  <span class="m-sub" id="outGrossMarginPct">—</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-label">Contribution Margin (Pre-Ads)</span>
+                  <span class="m-val" id="outCmPerOrder">—</span>
+                  <span class="m-sub" id="outCmPct">—</span>
+                </div>
+                <div class="metric-box highlight-amber">
+                  <span class="m-label">Platform Break-Even ROAS</span>
+                  <span class="m-val" id="outPlatformBeRoas">—</span>
+                  <span class="m-sub">What Ads Manager shows</span>
+                </div>
+                <div class="metric-box highlight-blue">
+                  <span class="m-label">True Delivered Break-Even ROAS</span>
+                  <span class="m-val" id="outDeliveredBeRoas">—</span>
+                  <span class="m-sub">After RTO + Reverse Cost + GST</span>
+                </div>
+                <div class="metric-box highlight-green">
+                  <span class="m-label">Target ROAS (For Profit Goal)</span>
+                  <span class="m-val" id="outTargetRoas">—</span>
+                  <span class="m-sub" id="outTargetMarginSub">—</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-label">Max Allowable CPA (Break-Even)</span>
+                  <span class="m-val" id="outMaxCpa">—</span>
+                  <span class="m-sub" id="outTargetCpaSub">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-accent" id="rtoLeverCard">
+              <h2 class="card-title">Profitability Lever Simulation</h2>
+              <p class="muted small" id="rtoLeverText">
+                Shifting 10% of COD orders to Prepaid (e.g. UPI intent + 5% prepaid perk) and cutting COD RTO by 8% via WhatsApp/IVR confirmation:
+              </p>
+              <div class="lever-row">
+                <div>
+                  <span class="m-label">New Blended RTO</span>
+                  <strong id="leverNewRto">—</strong>
+                </div>
+                <div>
+                  <span class="m-label">New Break-Even ROAS</span>
+                  <strong id="leverNewRoas">—</strong>
+                </div>
+                <div>
+                  <span class="m-label">Monthly Profit Unlocked</span>
+                  <strong class="text-green" id="leverProfitGain">—</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FULL-FUNNEL MEDIA PLAN -->
+      <section id="tab-media-plan" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Full-Funnel Media Plan &amp; Channel Allocator</h1>
+            <p class="muted">
+              Allocate monthly budget across Meta &amp; Google channels using 2026 benchmarks, then stress-test Conservative vs. Base vs. Optimized scenarios.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left: Budget & Channel Splits -->
+          <div class="card">
+            <h2 class="card-title">Monthly Budget &amp; Channel Mix</h2>
+            <div class="field mb-16">
+              <label for="mpBudget">Monthly Media Spend (<span class="curr">₹</span>)</label>
+              <input type="number" id="mpBudget" min="5000" step="5000" />
+              <span class="field-hint" id="mpGstHint">Total cash outlay incl. 18% GST: —</span>
+            </div>
+
+            <div class="channel-sliders">
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Meta Prospecting (TOF — Broad / Reels)</span>
+                  <strong id="lblSplitMetaTof">50%</strong>
+                </div>
+                <input type="range" id="splitMetaTof" min="0" max="100" step="5" value="50" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Meta Retargeting (MOF/BOF — DPA / Social Proof)</span>
+                  <strong id="lblSplitMetaBof">20%</strong>
+                </div>
+                <input type="range" id="splitMetaBof" min="0" max="100" step="5" value="20" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Google Search (High-Intent / Brand)</span>
+                  <strong id="lblSplitGoogleSearch">15%</strong>
+                </div>
+                <input type="range" id="splitGoogleSearch" min="0" max="100" step="5" value="15" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-head">
+                  <span>Google Shopping / Performance Max</span>
+                  <strong id="lblSplitGooglePmax">15%</strong>
+                </div>
+                <input type="range" id="splitGooglePmax" min="0" max="100" step="5" value="15" />
+              </div>
+            </div>
+            <div class="split-warning" id="splitWarning" style="display:none;">
+              Channel splits are automatically normalized to 100% in projections (Current raw sum: <span id="rawSplitSum">100%</span>).
+            </div>
+
+            <h3 class="sub-title mt-20">Editable Channel Assumptions (2026 Presets)</h3>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Channel</th>
+                    <th>CPM / CPC (<span class="curr">₹</span>)</th>
+                    <th>CTR (%)</th>
+                    <th>CVR (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Meta TOF</td>
+                    <td><input type="number" id="chMetaTofCpm" class="tbl-input" step="5" /> <span class="unit-tag">CPM</span></td>
+                    <td><input type="number" id="chMetaTofCtr" class="tbl-input" step="0.1" /></td>
+                    <td><input type="number" id="chMetaTofCvr" class="tbl-input" step="0.1" /></td>
+                  </tr>
+                  <tr>
+                    <td>Meta BOF</td>
+                    <td><input type="number" id="chMetaBofCpm" class="tbl-input" step="5" /> <span class="unit-tag">CPM</span></td>
+                    <td><input type="number" id="chMetaBofCtr" class="tbl-input" step="0.1" /></td>
+                    <td><input type="number" id="chMetaBofCvr" class="tbl-input" step="0.1" /></td>
+                  </tr>
+                  <tr>
+                    <td>Google Search</td>
+                    <td><input type="number" id="chGSearchCpc" class="tbl-input" step="1" /> <span class="unit-tag">CPC</span></td>
+                    <td><input type="number" id="chGSearchCtr" class="tbl-input" step="0.1" /></td>
+                    <td><input type="number" id="chGSearchCvr" class="tbl-input" step="0.1" /></td>
+                  </tr>
+                  <tr>
+                    <td>Google PMax</td>
+                    <td><input type="number" id="chGPmaxCpc" class="tbl-input" step="1" /> <span class="unit-tag">CPC</span></td>
+                    <td><input type="number" id="chGPmaxCtr" class="tbl-input" step="0.1" /></td>
+                    <td><input type="number" id="chGPmaxCvr" class="tbl-input" step="0.1" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Funnel Waterfall + Scenarios -->
+          <div class="stack">
+            <div class="card">
+              <h2 class="card-title">Projected Monthly Funnel Waterfall</h2>
+              <div class="waterfall" id="funnelWaterfall">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">3-Scenario Stress Test</h2>
+              <div class="table-wrap">
+                <table class="scenario-table">
+                  <thead>
+                    <tr>
+                      <th>Metric</th>
+                      <th>Conservative<br><span class="th-sub">-20% CVR / +15% Cost</span></th>
+                      <th class="col-base">Base Plan<br><span class="th-sub">2026 Median</span></th>
+                      <th>Optimized<br><span class="th-sub">+15% CTR / -8% RTO</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="scenarioTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CREATIVE FATIGUE & AD DIAGNOSTIC LAB -->
+      <section id="tab-creative-lab" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Creative Fatigue &amp; Ad Diagnostic Lab</h1>
+            <p class="muted">
+              Andromeda-era Meta delivery treats creative as targeting. Diagnose Hook Rate, Hold Rate, LPV Drop-off, and 7-day Fatigue before CPA spikes.
+            </p>
+          </div>
+          <div class="sample-pills">
+            <button type="button" class="btn btn-xs btn-secondary" data-sample="low_hook">Load: Low Hook Reels</button>
+            <button type="button" class="btn btn-xs btn-secondary" data-sample="fatigued">Load: Fatigued Winner</button>
+            <button type="button" class="btn btn-xs btn-secondary" data-sample="lp_leak">Load: Landing Page Leak</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Ad-Level Performance Inputs (Last 7 Days)</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="crSpend">Ad Spend (<span class="curr">₹</span>)</label>
+                <input type="number" id="crSpend" value="15000" step="500" />
+              </div>
+              <div class="field">
+                <label for="crImpr">Impressions</label>
+                <input type="number" id="crImpr" value="110000" step="1000" />
+              </div>
+              <div class="field">
+                <label for="cr3s">3-Second Video Plays</label>
+                <input type="number" id="cr3s" value="28600" step="500" />
+              </div>
+              <div class="field">
+                <label for="crThru">ThruPlays (15s / Complete)</label>
+                <input type="number" id="crThru" value="6800" step="100" />
+              </div>
+              <div class="field">
+                <label for="crClicks">Outbound Link Clicks</label>
+                <input type="number" id="crClicks" value="2420" step="50" />
+              </div>
+              <div class="field">
+                <label for="crLpv">Landing Page Views (LPV)</label>
+                <input type="number" id="crLpv" value="1980" step="50" />
+              </div>
+              <div class="field">
+                <label for="crConv">Conversions (Purchases / Leads)</label>
+                <input type="number" id="crConv" value="38" step="1" />
+              </div>
+              <div class="field">
+                <label for="crFreq">7-Day Frequency</label>
+                <input type="number" id="crFreq" value="2.4" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="crBaseCtr">Launch-Week Baseline CTR (%)</label>
+                <input type="number" id="crBaseCtr" value="2.4" step="0.1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <h2 class="card-title">Creative Health Scorecard</h2>
+              <div class="metrics-grid" id="creativeScorecard">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Diagnostic Verdict &amp; Action Playbook</h2>
+              <div id="creativeDiagnosis" class="diagnosis-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: UTM BUILDER & BENCHMARK SOURCES -->
+      <section id="tab-utm-brief" class="tab-panel" role="tabpanel">
+        <div class="panel-header">
+          <div>
+            <h1>Dynamic UTM Builder &amp; 2026 Benchmark Sources</h1>
+            <p class="muted">
+              Standardized tracking links for Meta Ads Manager &amp; Google Ads, plus full citations for every benchmark used in this tool.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Dynamic UTM Parameter Generator</h2>
+            <div class="form-grid">
+              <div class="field full-span">
+                <label for="utmPlatform">Ad Platform Mode</label>
+                <select id="utmPlatform">
+                  <option value="meta">Meta Ads (Dynamic {{...}} Parameters)</option>
+                  <option value="google">Google Ads (ValueTrack {...} Parameters)</option>
+                  <option value="manual">Manual / Custom Campaign</option>
+                </select>
+              </div>
+              <div class="field full-span">
+                <label for="utmUrl">Landing Page URL</label>
+                <input type="url" id="utmUrl" value="https://example.in/products/hero-serum" />
+              </div>
+              <div class="field">
+                <label for="utmSource">utm_source</label>
+                <input type="text" id="utmSource" value="{{site_source_name}}" />
+              </div>
+              <div class="field">
+                <label for="utmMedium">utm_medium</label>
+                <input type="text" id="utmMedium" value="paid_social" />
+              </div>
+              <div class="field">
+                <label for="utmCampaign">utm_campaign</label>
+                <input type="text" id="utmCampaign" value="{{campaign.name}}" />
+              </div>
+              <div class="field">
+                <label for="utmContent">utm_content</label>
+                <input type="text" id="utmContent" value="{{ad.name}}" />
+              </div>
+              <div class="field full-span">
+                <label for="utmTerm">utm_term</label>
+                <input type="text" id="utmTerm" value="{{adset.name}}" />
+              </div>
+            </div>
+
+            <div class="utm-output-box mt-16">
+              <label class="m-label">Generated Tracking URL</label>
+              <code id="utmPreview" class="code-preview"></code>
+              <button type="button" id="btnCopyUtm" class="btn btn-primary btn-sm mt-8">Copy Tracking URL</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">2026 Research &amp; Benchmark Citations</h2>
+            <ul class="sources-list">
+              <li>
+                <strong>India D2C RTO, COD &amp; CAC (2025–2026):</strong>
+                <span>ClickPost, Unicommerce &amp; Shiprocket logistics studies — India D2C COD share 45–55%, Fashion COD RTO 35–45%, Beauty COD RTO 28–35%, Prepaid RTO 5–15%, Average Meta CAC ~₹502 (Median ₹420).</span>
+              </li>
+              <li>
+                <strong>India Meta &amp; Google Ads Costs (INR):</strong>
+                <span>India agency &amp; auction benchmarks — Broad Meta CPM ₹50–₹150, Metro/Competitive ₹150–₹400; Google Search CPC ₹6–₹20 (E-comm), ₹8–₹25 (Local), ₹40–₹90 (EdTech); +18% GST on Indian ad billing.</span>
+              </li>
+              <li>
+                <strong>Global Meta &amp; Google Ads Medians (USD):</strong>
+                <span>Triple Whale &amp; WordStream/LocaliQ 2025–2026 reports — Global Meta E-comm CPM $15.93, CTR 2.45%, CVR 1.53%, ROAS 1.88x; Google Search All-Industry CTR 6.64%, CVR 8.18%.</span>
+              </li>
+              <li>
+                <strong>Creative Hook, Hold &amp; Fatigue Thresholds:</strong>
+                <span>GoMarble, Finsi &amp; Skaler multi-account datasets — Hook Rate median 21–23.5% (Competitive 25–35%, Elite 35%+), Hold Rate target 25%+, Fatigue trigger: 7d Freq &gt; 3.5 + CTR drop &gt; 20% + CPA spike.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Built by <strong>Abhimanyu K</strong> • Performance Marketing Portfolio Project</span>
+      <span>Truth-First Modeling • Client-Side Only • 2026 India &amp; Global Benchmarks</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="benchmarks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
